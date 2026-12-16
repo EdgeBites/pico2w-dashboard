@@ -19,7 +19,7 @@ using the arduino-pico core.
 - **USB HID keyboard emulation** — sequential and periodic key profiles
   configured in the web UI (enable with `usb_hid=1`, needs reboot)
 - **Browser simulator** — offline interactive demo of the web UI:
-  [`pico2w-dashboard-sim.html`](pico2w-dashboard-sim.html)
+  [open `pico2w-dashboard-sim.html`](https://edgebites.github.io/pico2w-dashboard/pico2w-dashboard-sim.html)
 - **Web shell** (`POST /shell`, `GET /shell?cmd=`) — free/ls/cat/rm/df/wifi/
   gpio/adc/reboot/config/...
 - **Log ring** (`GET /log?since=N`) — last 64 lines for the web Log tab
@@ -229,11 +229,11 @@ reported in Status. (GP23–GP25 are CYW43/SMPS control — not exposed.)
 
 ## Browser simulator
 
-[`pico2w-dashboard-sim.html`](pico2w-dashboard-sim.html) is a standalone
-offline demo of the web UI (no device needed, no network): click pins to
-toggle, change PWM/ADC, edit config, browse files, run shell commands — all
-mocked in-memory. Open the file directly in a browser, or download it from
-the repo; state resets on reload.
+[`pico2w-dashboard-sim.html`](https://edgebites.github.io/pico2w-dashboard/pico2w-dashboard-sim.html)
+is a standalone offline demo of the web UI (no device needed, no network):
+click pins to toggle, change PWM/ADC, edit config, browse files, run shell
+commands — all mocked in-memory. Open it directly in the browser, or
+download the file from the repo and open it locally; state resets on reload.
 
 ## License
 
