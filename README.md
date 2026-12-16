@@ -227,14 +227,6 @@ reported in Status. (GP23–GP25 are CYW43/SMPS control — not exposed.)
   to wedge a build completely, hold BOOTSEL while plugging in and flash
   manually.
 
-## Browser simulator
-
-[`pico2w-dashboard-sim.html`](https://edgebites.github.io/pico2w-dashboard/pico2w-dashboard-sim.html)
-is a standalone offline demo of the web UI (no device needed, no network):
-click pins to toggle, change PWM/ADC, edit config, browse files, run shell
-commands — all mocked in-memory. Open it directly in the browser, or
-download the file from the repo and open it locally; state resets on reload.
-
 ## License
 
 MIT, matching upstream c3dash.
