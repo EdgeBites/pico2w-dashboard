@@ -6,7 +6,6 @@ control, file storage exposed as a native USB drive, per-pin CSV logging
 and a busybox-like web shell. C port of the ESP32-C3 [c3dash] project
 using the arduino-pico core.
 
-No BLE. No OLED. No OTA. No ESP-AT module, no serial passthrough.
 
 ## Features
 
@@ -17,6 +16,8 @@ No BLE. No OLED. No OTA. No ESP-AT module, no serial passthrough.
   `log_gpio<P>_<SEQ>.csv`
 - **File storage** — 512 KB FAT volume in flash, manageable over the web UI
   *and* as a native USB mass-storage drive (disable with `usb_msc=0`)
+- **USB HID keyboard emulation** — sequential and periodic key profiles
+  configured in the web UI (enable with `usb_hid=1`, needs reboot)
 - **Web shell** (`POST /shell`, `GET /shell?cmd=`) — free/ls/cat/rm/df/wifi/
   gpio/adc/reboot/config/...
 - **Log ring** (`GET /log?since=N`) — last 64 lines for the web Log tab
@@ -137,6 +138,22 @@ serial_log=1             # Log tab visible in web UI
 web_log=1                # capture logs for web Log tab
 webshell=0               # enable /shell endpoint
 usb_msc=1                # native USB mass-storage drive (needs reboot)
+usb_hid=1                # USB HID keyboard emulation (needs reboot)
+hid_active=0             # active sequential profile (-1 = none)
+hid_running=0            # sequential playback on/off
+hid_count=1              # number of sequential profiles (0-16)
+hid_seq_rnd_pct=10       # sequential random delay %, 0-30
+hid_per_rnd_pct=1        # periodic random delay %, 0-10
+hid_pressed_ms=10        # key hold time ms, 0-5000
+hid_p0_count=2           # sequential profile 0 key count (0-12)
+hid_p0_k0_delay=2000     # delay before key 0 (ms)
+hid_p0_k0_key=63         # key 0 HID usage ID (0 = unused)
+hid_periodic=0           # periodic profiles enable
+hid_periodic_active=-1   # active periodic profile (-1 = none)
+hid_periodic_count=1     # number of periodic profiles (0-16)
+hid_periodic_p0_count=1  # periodic profile 0 key count (0-12)
+hid_periodic_p0_k0_period=3000  # key 0 repeat interval (ms)
+hid_periodic_p0_k0_key=60       # key 0 HID usage ID
 wifi0=SSID,password,192.168.1.50   # static IP optional (DHCP if omitted)
 wifi1=...                # up to wifi3, failover in order
 pinN.mode=input|output_lo|output_hi|pwm|adc
@@ -152,9 +169,30 @@ Unknown keys are preserved on save. Legacy c3dash keys (oled/bt/mfg_*) and
 legacy ESP keys (esp_ser/uart_pt/uart_baud/esp_at_baud/esp_at_http) are
 stripped on rewrite.
 
+## USB HID keyboard emulation
+
+Configurable from the **HID Emulation** tab in the web UI (shown only when
+`usb_hid=1`; toggling it requires a reboot). Keys are USB HID usage IDs
+(`4`=A … `29`=Z, `30`–`39`=1–0, `40`=Enter, `42`=Backspace, `43`=Tab,
+`44`=Space, `58`–`69`=F1–F12, arrows `79`–`82`, `0` = unused slot).
+
+- **Sequential profiles** — up to 16 profiles × 12 keys. Each key waits its
+  configured `delay_ms` before being sent; the active profile loops
+  continuously while `hid_running=1`. `hid_seq_rnd_pct` (0–30) adds that
+  percentage of random jitter to each hold/delay.
+- **Periodic profiles** — up to 16 profiles × 12 keys. Each key fires
+  independently at its own `period_ms`; `hid_per_rnd_pct` (0–10) adds random
+  jitter per interval.
+- `hid_pressed_ms` (0–5000, default 10) sets how long each key is held
+  before release. `hid_active` / `hid_periodic_active` select the active
+  profile (`-1` = none).
+- Edits in the HID tab are applied live through `/config_apply`; **Save**
+  persists them to `/data/config.txt`.
+
 ## HTTP API
 
 `GET /` · `GET /api` · `GET /config` · `POST /config_save` ·
+`POST /config_apply` (live `hid_*` config) ·
 `GET /gpio?pin=&level=` · `GET /gpio_reset?pin=` ·
 `GET /gpio_mode?pin=&mode=&duty=&freq=` · `GET /gpio_log?pin=&enable=&...` ·
 `GET /files[?name=]` · `DELETE /files?name=` · `PUT /upload?name=` ·
