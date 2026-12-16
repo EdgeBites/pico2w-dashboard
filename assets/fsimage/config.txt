@@ -1,0 +1,26 @@
+# Gateway/netmask are derived automatically
+# (ip = 192.168.0.254 -> gateway 192.168.0.1, mask 255.255.255.0).
+refresh_ms=3000
+serial_log=1
+web_log=1
+webshell=1
+usb_msc=1
+usb_hid=1
+hid_active=0
+hid_running=0
+hid_count=1
+hid_seq_rnd_pct=10
+hid_per_rnd_pct=1
+hid_pressed_ms=10
+hid_p0_count=2
+hid_p0_k0_delay=2000
+hid_p0_k0_key=63
+hid_p0_k1_delay=1000
+hid_p0_k1_key=60
+hid_periodic=0
+hid_periodic_active=-1
+hid_periodic_count=1
+hid_periodic_p0_count=1
+hid_periodic_p0_k0_period=3000
+hid_periodic_p0_k0_key=60
+wifi0=SSID,password
